@@ -4,11 +4,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard PPLG</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <title>PPLG</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
         /* Pengaturan dasar */
@@ -204,47 +205,7 @@
             align-items: center;
         }
 
-        /* Tampilan mobile */
-        @media screen and (max-width: 600px) {
 
-            header {
-                padding: 12px 15px;
-            }
-
-            .navbar {
-                flex-wrap: wrap;
-                gap: 15px;
-            }
-
-            .nav-menu {
-                gap: 15px;
-            }
-
-            .nav-menu a {
-                font-size: 12px;
-            }
-
-            .dashboard {
-                padding: 15px;
-                margin: 10px auto;
-            }
-
-            .intro,
-            .facilities {
-                flex-direction: column;
-            }
-
-            .intro-image,
-            .intro-text,
-            .facility-info,
-            .facility-image {
-                width: 100%;
-            }
-
-            .facility-cards {
-                flex-direction: row;
-            }
-        }
     </style>
 </head>
 
@@ -255,7 +216,7 @@
         <nav class="navbar">
 
             <div class="logo">
-                <img src="images/logopplg.png" alt="Logo PPLG">
+                <img src="images/logopplg.png" alt="">
 
                 <div>
                     <h3>PPLG</h3>
@@ -264,24 +225,18 @@
             </div>
 
             <ul class="nav-menu">
-    <li>
-        <a href="{{ url('/dashboard') }}" class="active">
-            Dashboard
-        </a>
-    </li>
+                <li>
+                    <a href="{{ url('/dashboard') }}" class="active">Dashboard</a>
+                </li>
 
-    <li>
-        <a href="{{ url('/dataguru') }}">
-            Data Guru
-        </a>
-    </li>
+                <li>
+                    <a href="{{ url('/dataguru') }}">Data Guru</a>
+                </li>
 
-    <li>
-        <a href="{{ url('/about') }}">
-            About
-        </a>
-    </li>
-</ul>
+                <li>
+                    <a href="{{ url('/about') }}">About</a>
+                </li>
+                </ul>
 
         </nav>
     </header>

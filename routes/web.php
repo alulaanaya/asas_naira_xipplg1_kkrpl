@@ -2,18 +2,18 @@
 
 use Illuminate\Support\Facades\Route;
 
-// Halaman Dashboard
 Route::get('/', function () {
-    return view('dashboard');
+    return view('welcome');
 });
 
 Route::get('/dashboard', function () {
     return view('dashboard');
 });
 
-// Halaman Data Guru
 Route::get('/dataguru', function () {
     return view('dataguru');
 });
 
-
+Route::get('/about', function () {
+    return view('about');
+});
