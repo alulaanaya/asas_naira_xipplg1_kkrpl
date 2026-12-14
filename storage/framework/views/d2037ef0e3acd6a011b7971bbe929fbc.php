@@ -1,11 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>PPLG</title>
+    <title>Dashboard Admin - PPLG</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,7 +23,6 @@
             background-color: #b8e9e5;
             color: #333;
         }
-
 
         /* Navbar */
         header {
@@ -115,7 +113,6 @@
             border-radius: 12px;
         }
 
-
         .intro-text h2 {
             color: #176e69;
             font-size: 22px;
@@ -134,7 +131,27 @@
             font-weight: bold;
         }
 
+        .admin-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
 
+        .btn-admin {
+            display: inline-block;
+            background-color: #39aaa0;
+            color: white;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 18px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .btn-admin:hover {
+            background-color: #2b8980;
+        }
 
         /* Fasilitas jurusan */
         .facilities {
@@ -205,7 +222,23 @@
             align-items: center;
         }
 
+        .btn-logout {
+            display: block;
+            width: fit-content;
+            margin: 25px auto 0;
+            background-color: #176e69;
+            color: white;
+            border: none;
+            padding: 10px 28px;
+            border-radius: 20px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            cursor: pointer;
+        }
 
+        .btn-logout:hover {
+            background-color: #11524e;
+        }
     </style>
 </head>
 
@@ -216,7 +249,7 @@
         <nav class="navbar">
 
             <div class="logo">
-                <img src="images/logopplg.png" alt="">
+                <img src="<?php echo e(asset('images/logopplg.png')); ?>" alt="Logo PPLG">
 
                 <div>
                     <h3>PPLG</h3>
@@ -225,19 +258,18 @@
             </div>
 
             <ul class="nav-menu">
-                <li>
-                    <a href="<?php echo e(url('/dashboard')); ?>" class="active">Dashboard</a>
-                </li>
+    <li>
+        <a href="<?php echo e(route('dashboard')); ?>" class="active">Dashboard</a>
+    </li>
 
-                <li>
-                    <a href="<?php echo e(url('/dataguru')); ?>">Data Guru</a>
-                </li>
+    <li>
+        <a href="<?php echo e(url('/dataguru')); ?>">Data Guru</a>
+    </li>
 
-                <li>
-                    <a href="<?php echo e(url('/about')); ?>">About</a>
-                </li>
-                </ul>
-
+    <li>
+        <a href="<?php echo e(url('/about')); ?>">About</a>
+    </li>
+</ul>
         </nav>
     </header>
 
@@ -250,10 +282,7 @@
             <div class="intro-text">
                 <h2>APA ITU PPLG?</h2>
 
-                <p>
-                    PENGEMBANGAN PERANGKAT LUNAK DAN
-                    GIM (PPLG)
-                </p>
+                <p>PENGEMBANGAN PERANGKAT LUNAK DAN GIM (PPLG)</p>
 
                 <p>
                     PPLG yang sebelumnya dikenal dengan istilah
@@ -262,10 +291,17 @@
                     (SMK) yang berfokus pada pengembangan
                     perangkat lunak dan game.
                 </p>
+
+                <?php if(auth()->check() && auth()->user()->role === 'admin'): ?>
+                    <div class="admin-actions">
+                        <a href="<?php echo e(route('admin.dataguru.create')); ?>" class="btn-admin">+ Tambah Data Guru</a>
+                        <a href="<?php echo e(url('/dataguru')); ?>" class="btn-admin">Kelola Data Guru</a>
+                    </div>
+                <?php endif; ?>
             </div>
 
             <div class="intro-image">
-                <img src="images/posterpplg.jpg" alt="Siswa PPLG">
+                <img src="<?php echo e(asset('images/posterpplg.jpg')); ?>" alt="Siswa PPLG">
             </div>
 
         </section>
@@ -282,19 +318,13 @@
                     <div class="facility-card">
                         <h3>4 Lab Komputer</h3>
 
-                        <p>
-                            Untuk keperluan kegiatan belajar
-                            dan mengajar
-                        </p>
+                        <p>Untuk keperluan kegiatan belajar dan mengajar</p>
                     </div>
 
                     <div class="facility-card">
                         <h3>1 Gedung SGD</h3>
 
-                        <p>
-                            Untuk keperluan kegiatan belajar
-                            dan mengajar juga TEFA
-                        </p>
+                        <p>Untuk keperluan kegiatan belajar dan mengajar juga TEFA</p>
                     </div>
 
                 </div>
@@ -303,8 +333,7 @@
             <!-- Ruang Praktik -->
             <div class="facility-image">
 
-                <img src="images/posterpplg.jpg"
-                     alt="Ruang Praktik Siswa">
+                <img src="<?php echo e(asset('images/posterpplg.jpg')); ?>" alt="Ruang Praktik Siswa">
 
                 <h3>RUANG PRAKTIK SISWA</h3>
 
@@ -312,6 +341,10 @@
 
         </section>
 
+        <form method="POST" action="<?php echo e(route('logout')); ?>">
+            <?php echo csrf_field(); ?>
+            <button type="submit" class="btn-logout">Logout</button>
+        </form>
     </main>
 
 </body>

@@ -10,7 +10,6 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-
     <style>
         /* Pengaturan dasar */
         * {
@@ -24,7 +23,6 @@
             background-color: #b8e9e5;
             color: #333;
         }
-
 
         /* Navbar */
         header {
@@ -81,7 +79,6 @@
             padding: 9px 20px;
             border-radius: 20px;
         }
-
 
         /* AREA UTAMA */
         .container {
@@ -147,7 +144,6 @@
             color: #F4FDFC;
         }
 
-
         /* BAGIAN BAWAH (ALASAN MASUK JURUSAN) */
         .reason-card {
             background-color: #39AAA0;
@@ -187,7 +183,6 @@
             object-fit: contain;
             border-radius: 4px;
         }
-
     </style>
 </head>
 <body>
@@ -204,17 +199,18 @@
         </div>
 
             <ul class="nav-menu">
-                <li>
-                    <a href="<?php echo e(url('/dashboard')); ?>">Dashboard</a>
-                </li>
+    <li>
+        <a href="<?php echo e(route('dashboard')); ?>">Dashboard</a>
+    </li>
 
-                <li>
-                    <a href="<?php echo e(url('/dataguru')); ?>">Data Guru</a>
-                </li>
+    <li>
+        <a href="<?php echo e(url('/dataguru')); ?>">Data Guru</a>
+    </li>
 
-                <li>
-                    <a href="<?php echo e(url('/about')); ?>" class="active">About</a></li>
-                </ul>
+    <li>
+        <a href="<?php echo e(url('/about')); ?>" class="active">About</a>
+    </li>
+</ul>
 
         </nav>
     </header>
@@ -223,9 +219,7 @@
     <main class="container">
         <section class="about-top">
             <div class="photo-card">
-
-
-                <img src="images/naya.jpg" alt="">
+                <img src="<?php echo e(asset('images/naya.jpg')); ?>" alt="">
             </div>
 
             <div class="bio-card">
@@ -239,7 +233,7 @@
                     </p>
                 </div>
                 <div class="ig-link">
-                    <img src="images/instagram.jpg" alt="" class="ig-link">
+                    <img src="<?php echo e(asset('images/instagram.jpg')); ?>" alt="" class="ig-link">
                     <p>@alulaanaya</p>
                 </div>
             </div>
@@ -247,10 +241,8 @@
 
         <section class="reason-card">
             <h2>APA ALASAN SAYA MASUK KE JURUSAN PPLG?</h2>
-            <p>
-                Saya memiliki ketertarikan pada bidang teknologi, terlebih lagi seperti
-                pada pengembangan website dan desain UI/UX.
-            </p>
+            <p>Saya memiliki ketertarikan pada bidang teknologi, terlebih lagi seperti
+                pada pengembangan website dan desain UI/UX.</p>
         </section>
     </main>
 

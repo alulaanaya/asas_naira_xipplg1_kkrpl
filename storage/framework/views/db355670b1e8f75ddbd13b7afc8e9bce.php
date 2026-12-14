@@ -89,6 +89,16 @@
             padding: 0 10px;
         }
 
+        .alert-success {
+            background-color: #ffffff;
+            color: #176e69;
+            padding: 10px 16px;
+            border-radius: 10px;
+            margin-bottom: 14px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
         /* GRID DATA GURU */
         .guru-grid {
             display: grid;
@@ -131,7 +141,7 @@
         }
 
         /* KETERANGAN GURU */
-        .guru-card p {
+        .guru-card p.nip {
             font-size: 11px;
             font-weight: 400;
             line-height: 1.35;
@@ -140,47 +150,23 @@
         /* TEKS TEBAL */
         .tebal {
             font-weight: 700;
+            font-size: 17px;
         }
 
-        /* TABLET */
-        @media (max-width: 768px) {
-            .guru-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
+        /* TOMBOL EDIT */
+        .btn-edit {
+            margin-top: 10px;
+            background-color: #39AAA0;
+            color: white;
+            text-decoration: none;
+            padding: 5px 14px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: 500;
         }
 
-        /* HANDPHONE */
-        @media (max-width: 480px) {
-            header {
-                padding: 12px 15px;
-            }
-
-            .navbar {
-                flex-wrap: wrap;
-                gap: 15px;
-            }
-
-            .nav-menu {
-                gap: 15px;
-            }
-
-            .nav-menu a {
-                font-size: 12px;
-            }
-
-            .guru-grid {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 10px;
-            }
-
-            .guru-card {
-                min-height: 175px;
-            }
-
-            .guru-card img {
-                width: 70px;
-                height: 70px;
-            }
+        .btn-edit:hover {
+            background-color: #2b8980;
         }
     </style>
 </head>
@@ -190,29 +176,27 @@
     <!-- NAVBAR -->
     <header>
         <nav class="navbar">
-
             <div class="logo">
-                <img src="<?php echo e(asset('images/logopplg.png')); ?>" alt="Logo PPLG">
-
-                <div class="logo-text">
-                    <h3>PPLG</h3>
-                    <p>SMKN 4 TASIKMALAYA</p>
-                </div>
+                    <img src="images/logopplg.png" alt="">
+            <div>
+                <h3>PPLG</h3>
+                <p>SMKN 4 TASIKMALAYA</p>
             </div>
+        </div>
 
             <ul class="nav-menu">
-                <li>
-                    <a href="<?php echo e(url('/dashboard')); ?>">Dashboard</a>
-                </li>
+    <li>
+        <a href="<?php echo e(route('dashboard')); ?>">Dashboard</a>
+    </li>
 
-                <li>
-                    <a href="<?php echo e(url('/dataguru')); ?>" class="active">Data Guru</a>
-                </li>
+    <li>
+        <a href="<?php echo e(url('/dataguru')); ?>" class="active">Data Guru</a>
+    </li>
 
-                <li>
-                    <a href="<?php echo e(url('/about')); ?>">About</a>
-                </li>
-            </ul>
+    <li>
+        <a href="<?php echo e(url('/about')); ?>">About</a>
+    </li>
+</ul>
 
         </nav>
     </header>
@@ -220,64 +204,40 @@
     <!-- KONTEN DATA GURU -->
     <main class="container">
 
+        <?php if(session('success')): ?>
+            <div class="alert-success">
+                <?php echo e(session('success')); ?>
+
+            </div>
+        <?php endif; ?>
+
+        <?php if(auth()->check() && auth()->user()->role === 'admin'): ?>
+            <div style="display: flex; justify-content: flex-end; margin-bottom: 14px;">
+                <a href="<?php echo e(route('admin.dataguru.create')); ?>" class="btn-edit" style="margin-top: 0; padding: 8px 18px;">
+                    + Tambah Guru
+                </a>
+            </div>
+        <?php endif; ?>
+
         <section class="guru-grid">
+            <?php $__currentLoopData = $gurus; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $index => $guru): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+                <div class="guru-card">
+                    <img src="<?php echo e(asset($guru['foto'])); ?>" alt="<?php echo e($guru['nama']); ?>">
+                    <h3><span class="tebal"><?php echo e($guru['nama']); ?></span></h3>
+                    <p class="nip"><?php echo e($guru['nip']); ?></p>
+                    <p>
+                        <span class="tebal"><?php echo e($guru['jabatan']); ?></span>
+                        <?php if(!empty($guru['mapel'])): ?>
+                            <br><?php echo e($guru['mapel']); ?>
 
-            <!-- GURU 1 -->
-            <div class="guru-card">
-                <img src="<?php echo e(asset('images/gurucowok.jpg')); ?>" alt="P. Taufik H, S.Kom">
-                <h3>P. Taufik H, S.Kom</h3>
-                <p><span class="tebal">Kaprog PPLG</span></p>
-            </div>
+                        <?php endif; ?>
+                    </p>
 
-            <!-- GURU 2 -->
-            <div class="guru-card">
-                <img src="<?php echo e(asset('images/gurucowok.jpg')); ?>" alt="P. Zul Hilmi, S.T">
-                <h3>P. Zul Hilmi, S.T</h3>
-                <p><span class="tebal">Kabeng PPLG</span></p>
-            </div>
-
-            <!-- GURU 3 -->
-            <div class="guru-card">
-                <img src="<?php echo e(asset('images/gurucowok.jpg')); ?>" alt="P. Andi M. P, S.Kom">
-                <h3>P. Andi M. P, S.Kom</h3>
-                <p><span class="tebal">Konsentrasi Keahlian</span><br>(Figma, Desain)</p>
-            </div>
-
-            <!-- GURU 4 -->
-            <div class="guru-card">
-                <img src="<?php echo e(asset('images/gurucowok.jpg')); ?>" alt="P. Adi Iasan, S.T">
-                <h3>P. Adi Iasan, S.T</h3>
-                <p><span class="tebal">Konsentrasi Keahlian</span><br>(CSS, Frontend)</p>
-            </div>
-
-            <!-- GURU 5 -->
-            <div class="guru-card">
-                <img src="<?php echo e(asset('images/gurucowok.jpg')); ?>" alt="P. Bintang A. W, S.T">
-                <h3>P. Bintang A. W, S.T</h3>
-                <p><span class="tebal">Konsentrasi Keahlian</span><br>(Laravel, Backend)</p>
-            </div>
-
-            <!-- GURU 6 -->
-            <div class="guru-card">
-                <img src="<?php echo e(asset('images/gurucowok.jpg')); ?>" alt="P. Deni M, S.T">
-                <h3>P. Deni M, S.T</h3>
-                <p><span class="tebal">Konsentrasi Keahlian</span><br>(Database, Backend)</p>
-            </div>
-
-            <!-- GURU 7 -->
-            <div class="guru-card">
-                <img src="<?php echo e(asset('images/gurucewek.png')); ?>" alt="B. Lisye D.I, S.Kom">
-                <h3>B. Lisye D.I, S.Kom</h3>
-                <p><span class="tebal">Mapel Pilihan</span><br>(Android)</p>
-            </div>
-
-            <!-- GURU 8 -->
-            <div class="guru-card">
-                <img src="<?php echo e(asset('images/gurucewek.png')); ?>" alt="B. Suminar, S.Kom., M.Kom">
-                <h3>B. Suminar, S.Kom., M.Kom</h3>
-                <p><span class="tebal">Mapel Pilihan</span><br>(BRD)</p>
-            </div>
-
+                    <?php if(auth()->check() && auth()->user()->role === 'admin'): ?>
+                        <a href="<?php echo e(route('admin.dataguru.edit', $index)); ?>" class="btn-edit">Edit</a>
+                    <?php endif; ?>
+                </div>
+            <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
         </section>
 
     </main>
