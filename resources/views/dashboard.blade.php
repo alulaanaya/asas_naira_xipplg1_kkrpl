@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -24,7 +23,6 @@
             background-color: #b8e9e5;
             color: #333;
         }
-
 
         /* Navbar */
         header {
@@ -82,6 +80,30 @@
             border-radius: 20px;
         }
 
+        .btn-nav-login {
+            background-color: #39aaa0;
+            color: #ffffff !important;
+            padding: 7px 16px;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+
+        .btn-nav-logout {
+            background-color: #9c3030;
+            color: #ffffff;
+            border: none;
+            padding: 7px 16px;
+            border-radius: 20px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .btn-nav-logout:hover {
+            opacity: 0.92;
+        }
+
         /* Dashboard */
         .dashboard {
             max-width: 1000px;
@@ -115,7 +137,6 @@
             border-radius: 12px;
         }
 
-
         .intro-text h2 {
             color: #176e69;
             font-size: 22px;
@@ -133,8 +154,6 @@
         .intro-text p:first-of-type {
             font-weight: bold;
         }
-
-
 
         /* Fasilitas jurusan */
         .facilities {
@@ -168,6 +187,9 @@
             padding: 15px 10px;
             border-radius: 10px;
             text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
         }
 
         .facility-card h3 {
@@ -204,8 +226,6 @@
             justify-content: center;
             align-items: center;
         }
-
-
     </style>
 </head>
 
@@ -216,7 +236,7 @@
         <nav class="navbar">
 
             <div class="logo">
-                <img src="images/logopplg.png" alt="">
+                <img src="{{ asset('images/logopplg.png') }}" alt="Logo PPLG">
 
                 <div>
                     <h3>PPLG</h3>
@@ -226,17 +246,30 @@
 
             <ul class="nav-menu">
                 <li>
-                    <a href="{{ url('/dashboard') }}" class="active">Dashboard</a>
+                    <a href="{{ route('admin.dashboard') }}" class="active">Dashboard</a>
                 </li>
 
                 <li>
-                    <a href="{{ url('/dataguru') }}">Data Guru</a>
+                    <a href="{{ route('admin.dataguru.index') }}">Data Guru</a>
                 </li>
 
                 <li>
-                    <a href="{{ url('/about') }}">About</a>
+                    <a href="{{ route('admin.about') }}">About</a>
                 </li>
-                </ul>
+
+                @auth
+                    <li>
+                        <form action="{{ route('logout') }}" method="POST" style="display:inline;">
+                            @csrf
+                            <button type="submit" class="btn-nav-logout">Logout</button>
+                        </form>
+                    </li>
+                @else
+                    <li>
+                        <a href="{{ route('login') }}" class="btn-nav-login">Login</a>
+                    </li>
+                @endauth
+            </ul>
 
         </nav>
     </header>
@@ -265,7 +298,7 @@
             </div>
 
             <div class="intro-image">
-                <img src="images/posterpplg.jpg" alt="Siswa PPLG">
+                <img src="{{ asset('images/posterpplg.jpg') }}" alt="">
             </div>
 
         </section>
@@ -286,6 +319,7 @@
                             Untuk keperluan kegiatan belajar
                             dan mengajar
                         </p>
+
                     </div>
 
                     <div class="facility-card">
@@ -295,6 +329,7 @@
                             Untuk keperluan kegiatan belajar
                             dan mengajar juga TEFA
                         </p>
+
                     </div>
 
                 </div>
@@ -303,8 +338,8 @@
             <!-- Ruang Praktik -->
             <div class="facility-image">
 
-                <img src="images/posterpplg.jpg"
-                     alt="Ruang Praktik Siswa">
+                <img src="{{ asset('images/posterpplg.jpg') }}"
+                    alt="Ruang Praktik Siswa">
 
                 <h3>RUANG PRAKTIK SISWA</h3>
 

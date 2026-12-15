@@ -10,7 +10,6 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-
     <style>
         /* Pengaturan dasar */
         * {
@@ -24,7 +23,6 @@
             background-color: #b8e9e5;
             color: #333;
         }
-
 
         /* Navbar */
         header {
@@ -82,6 +80,29 @@
             border-radius: 20px;
         }
 
+        .btn-nav-login {
+            background-color: #39aaa0;
+            color: #ffffff !important;
+            padding: 7px 16px;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+
+        .btn-nav-logout {
+            background-color: #9c3030;
+            color: #ffffff;
+            border: none;
+            padding: 7px 16px;
+            border-radius: 20px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .btn-nav-logout:hover {
+            opacity: 0.92;
+        }
 
         /* AREA UTAMA */
         .container {
@@ -141,12 +162,11 @@
         }
 
         .bio-card p {
-            font-size: 13px;
+            font-size: 15px;
             line-height: 1.65;
             font-weight: 400;
             color: #F4FDFC;
         }
-
 
         /* BAGIAN BAWAH (ALASAN MASUK JURUSAN) */
         .reason-card {
@@ -161,11 +181,10 @@
             font-weight: 800;
             text-transform: uppercase;
             margin-bottom: 6px;
-            letter-spacing: 0.3px;
         }
 
         .reason-card p {
-            font-size: 13px;
+            font-size: 14px;
             line-height: 1.6;
             color: #F4FDFC;
         }
@@ -187,7 +206,6 @@
             object-fit: contain;
             border-radius: 4px;
         }
-
     </style>
 </head>
 <body>
@@ -196,26 +214,39 @@
     <header>
         <nav class="navbar">
             <div class="logo">
-                    <img src="images/logopplg.png" alt="">
-            <div>
-                <h3>PPLG</h3>
-                <p>SMKN 4 TASIKMALAYA</p>
+                <img src="{{ asset('images/logopplg.png') }}" alt="Logo PPLG">
+                <div>
+                    <h3>PPLG</h3>
+                    <p>SMKN 4 TASIKMALAYA</p>
+                </div>
             </div>
-        </div>
 
             <ul class="nav-menu">
                 <li>
-                    <a href="{{ url('/dashboard') }}">Dashboard</a>
+                    <a href="{{ route('admin.dashboard') }}">Dashboard</a>
                 </li>
 
                 <li>
-                    <a href="{{ url('/dataguru') }}">Data Guru</a>
+                    <a href="{{ route('admin.dataguru.index') }}">Data Guru</a>
                 </li>
 
                 <li>
-                    <a href="{{ url('/about') }}" class="active">About</a></li>
-                </ul>
+                    <a href="{{ route('admin.about') }}" class="active">About</a>
+                </li>
 
+                @auth
+                    <li>
+                        <form action="{{ route('logout') }}" method="POST" style="display:inline;">
+                            @csrf
+                            <button type="submit" class="btn-nav-logout">Logout</button>
+                        </form>
+                    </li>
+                @else
+                    <li>
+                        <a href="{{ route('login') }}" class="btn-nav-login">Login</a>
+                    </li>
+                @endauth
+            </ul>
         </nav>
     </header>
 
@@ -223,23 +254,19 @@
     <main class="container">
         <section class="about-top">
             <div class="photo-card">
-
-
-                <img src="images/naya.jpg" alt="">
+                <img src="{{ asset('images/naya.jpg') }}" alt="Naira Nur Aulia">
             </div>
 
             <div class="bio-card">
                 <div>
-                    <h1>HAI!<br>SAYA <span>NAIRA NUR AULIA</span> </h1>
-                    <p>
-                        Saya salah satu siswi di SMKN 4 Tasikmalaya dengan jurusan PPLG.
+                    <h1>HAI!<br>SAYA <span>NAIRA NUR AULIA</span></h1>
+                    <p>Saya salah satu siswi di SMKN 4 Tasikmalaya dengan jurusan PPLG.
                         Saya senang menggunakan Figma karena saya bisa membuat desain dengan
                         kemampuan ataupun kemauan diri saya. Saya juga suka mengeskplor atau
-                        mempelajari hal baru yang terlihat menyenangkan.
-                    </p>
+                        mempelajari hal baru yang terlihat menyenangkan.</p>
                 </div>
                 <div class="ig-link">
-                    <img src="images/instagram.jpg" alt="" class="ig-link">
+                    <img src="{{ asset('images/instagram.jpg') }}" alt="Instagram">
                     <p>@alulaanaya</p>
                 </div>
             </div>
@@ -247,10 +274,7 @@
 
         <section class="reason-card">
             <h2>APA ALASAN SAYA MASUK KE JURUSAN PPLG?</h2>
-            <p>
-                Saya memiliki ketertarikan pada bidang teknologi, terlebih lagi seperti
-                pada pengembangan website dan desain UI/UX.
-            </p>
+            <p>Saya memiliki ketertarikan pada bidang teknologi, terlebih lagi seperti ada pengembangan website dan desain UI/UX.</p>
         </section>
     </main>
 

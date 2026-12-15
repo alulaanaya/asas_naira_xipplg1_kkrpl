@@ -81,12 +81,123 @@
             border-radius: 20px;
         }
 
+        .btn-nav-login {
+            background-color: #39AAA0;
+            color: #ffffff !important;
+            padding: 7px 16px;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+
+        .btn-nav-logout {
+            background-color: #9c3030;
+            color: #ffffff;
+            border: none;
+            padding: 7px 16px;
+            border-radius: 20px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
         /* AREA UTAMA */
         .container {
             width: 100%;
             max-width: 950px;
             margin: 30px auto;
             padding: 0 10px;
+        }
+
+        .toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+            gap: 12px;
+        }
+
+        .search-form {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex: 1;
+            max-width: 420px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 8px 14px;
+            border: 1px solid #86d1ca;
+            border-radius: 20px;
+            background-color: #ffffff;
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            color: #222;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #39AAA0;
+        }
+
+        .btn-cari {
+            background-color: #309285;
+            color: #ffffff;
+            border: none;
+            border-radius: 20px;
+            padding: 8px 16px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .btn-reset {
+            background-color: #ffffff;
+            color: #222222;
+            text-decoration: none;
+            border: 1px solid #cbd5e1;
+            border-radius: 20px;
+            padding: 8px 14px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .btn-tambah {
+            display: inline-block;
+            background-color: #39AAA0;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 9px 18px;
+            border-radius: 20px;
+        }
+
+        .btn-tambah:hover {
+            opacity: 0.92;
+        }
+
+        .alert-success {
+            background-color: #e6fffb;
+            border: 1px solid #39AAA0;
+            color: #134e4a;
+            padding: 10px 14px;
+            border-radius: 10px;
+            margin-bottom: 16px;
+            font-size: 13px;
+        }
+
+        .empty-state {
+            grid-column: 1 / -1;
+            background-color: #ffffff;
+            border-radius: 12px;
+            padding: 24px 16px;
+            text-align: center;
+            font-size: 13px;
+            color: #444;
         }
 
         /* GRID DATA GURU */
@@ -142,45 +253,39 @@
             font-weight: 700;
         }
 
-        /* TABLET */
-        @media (max-width: 768px) {
-            .guru-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
+        .card-actions {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 8px;
         }
 
-        /* HANDPHONE */
-        @media (max-width: 480px) {
-            header {
-                padding: 12px 15px;
-            }
+        .btn-edit {
+            background-color: #309285;
+            color: #ffffff;
+            text-decoration: none;
+            font-family: 'Poppins', sans-serif;
+            font-size: 11px;
+            font-weight: 500;
+            padding: 5px 12px;
+            border-radius: 14px;
+        }
 
-            .navbar {
-                flex-wrap: wrap;
-                gap: 15px;
-            }
+        .btn-edit:hover {
+            opacity: 0.92;
+        }
 
-            .nav-menu {
-                gap: 15px;
-            }
-
-            .nav-menu a {
-                font-size: 12px;
-            }
-
-            .guru-grid {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 10px;
-            }
-
-            .guru-card {
-                min-height: 175px;
-            }
-
-            .guru-card img {
-                width: 70px;
-                height: 70px;
-            }
+        .btn-hapus {
+            background-color: #9c3030;
+            color: #ffffff;
+            border: none;
+            font-family: 'Poppins', sans-serif;
+            font-size: 11px;
+            font-weight: 500;
+            padding: 5px 12px;
+            border-radius: 14px;
+            cursor: pointer;
         }
     </style>
 </head>
@@ -202,16 +307,29 @@
 
             <ul class="nav-menu">
                 <li>
-                    <a href="{{ url('/dashboard') }}">Dashboard</a>
+                    <a href="{{ route('admin.dashboard') }}">Dashboard</a>
                 </li>
 
                 <li>
-                    <a href="{{ url('/dataguru') }}" class="active">Data Guru</a>
+                    <a href="{{ route('admin.dataguru.index') }}" class="active">Data Guru</a>
                 </li>
 
                 <li>
-                    <a href="{{ url('/about') }}">About</a>
+                    <a href="{{ route('admin.about') }}">About</a>
                 </li>
+
+                @auth
+                    <li>
+                        <form action="{{ route('logout') }}" method="POST" style="display:inline;">
+                            @csrf
+                            <button type="submit" class="btn-nav-logout">Logout</button>
+                        </form>
+                    </li>
+                @else
+                    <li>
+                        <a href="{{ route('login') }}" class="btn-nav-login">Login</a>
+                    </li>
+                @endauth
             </ul>
 
         </nav>
@@ -220,63 +338,90 @@
     <!-- KONTEN DATA GURU -->
     <main class="container">
 
+        @if (session('success'))
+            <div class="alert-success">
+                {{ session('success') }}
+            </div>
+        @endif
+
+        <div class="toolbar">
+            <form action="{{ route('admin.dataguru.index') }}" method="GET" class="search-form">
+                <input
+                    type="text"
+                    name="q"
+                    value="{{ $search ?? request('q', '') }}"
+                    placeholder="Cari"
+                    class="search-input"
+                >
+                <button type="submit" class="btn-cari">Cari</button>
+                @if (!empty($search ?? request('q')))
+                    <a href="{{ route('admin.dataguru.index') }}" class="btn-reset">Reset</a>
+                @endif
+            </form>
+
+            {{-- Tombol tambah hanya muncul setelah login --}}
+            @auth
+                <a href="{{ route('admin.dataguru.create') }}" class="btn-tambah">+ Tambah Guru</a>
+            @endauth
+        </div>
+
         <section class="guru-grid">
 
-            <!-- GURU 1 -->
-            <div class="guru-card">
-                <img src="{{ asset('images/gurucowok.jpg') }}" alt="P. Taufik H, S.Kom">
-                <h3>P. Taufik H, S.Kom</h3>
-                <p><span class="tebal">Kaprog PPLG</span></p>
-            </div>
+            @forelse ($gurus ?? [] as $guru)
+                @php
+                    $guruId = is_array($guru) ? ($guru['id_guru'] ?? $loop->index) : ($guru->id_guru ?? $guru->id);
 
-            <!-- GURU 2 -->
-            <div class="guru-card">
-                <img src="{{ asset('images/gurucowok.jpg') }}" alt="P. Zul Hilmi, S.T">
-                <h3>P. Zul Hilmi, S.T</h3>
-                <p><span class="tebal">Kabeng PPLG</span></p>
-            </div>
+                    // Pakai 'nama_guru' sesuai kolom di tbl_guru (fallback ke 'nama' jika ada)
+                    $namaGuru = is_array($guru)
+                        ? ($guru['nama_guru'] ?? $guru['nama'] ?? '-')
+                        : ($guru->nama_guru ?? $guru->nama ?? '-');
 
-            <!-- GURU 3 -->
-            <div class="guru-card">
-                <img src="{{ asset('images/gurucowok.jpg') }}" alt="P. Andi M. P, S.Kom">
-                <h3>P. Andi M. P, S.Kom</h3>
-                <p><span class="tebal">Konsentrasi Keahlian</span><br>(Figma, Desain)</p>
-            </div>
+                    $nipRaw = trim((string) (is_array($guru) ? ($guru['nip'] ?? '') : ($guru->nip ?? '')));
+                    $nipFormatted = $nipRaw === ''
+                        ? '-'
+                        : (preg_match('/^nip\.?\s*/i', $nipRaw)
+                            ? preg_replace('/^nip\.?\s*/i', 'NIP. ', $nipRaw)
+                            : 'NIP. ' . $nipRaw);
 
-            <!-- GURU 4 -->
-            <div class="guru-card">
-                <img src="{{ asset('images/gurucowok.jpg') }}" alt="P. Adi Iasan, S.T">
-                <h3>P. Adi Iasan, S.T</h3>
-                <p><span class="tebal">Konsentrasi Keahlian</span><br>(CSS, Frontend)</p>
-            </div>
+                    $namaMapel = is_array($guru)
+                        ? (is_array($guru['mapel'] ?? null) ? ($guru['mapel']['nama_mapel'] ?? '') : ($guru['mapel'] ?? ''))
+                        : ($guru->mapel?->nama_mapel ?? '');
 
-            <!-- GURU 5 -->
-            <div class="guru-card">
-                <img src="{{ asset('images/gurucowok.jpg') }}" alt="P. Bintang A. W, S.T">
-                <h3>P. Bintang A. W, S.T</h3>
-                <p><span class="tebal">Konsentrasi Keahlian</span><br>(Laravel, Backend)</p>
-            </div>
+                    $fotoGuru = is_array($guru) ? ($guru['foto'] ?? 'images/gurucowok.jpg') : ($guru->foto ?? 'images/gurucowok.jpg');
+                @endphp
 
-            <!-- GURU 6 -->
-            <div class="guru-card">
-                <img src="{{ asset('images/gurucowok.jpg') }}" alt="P. Deni M, S.T">
-                <h3>P. Deni M, S.T</h3>
-                <p><span class="tebal">Konsentrasi Keahlian</span><br>(Database, Backend)</p>
-            </div>
+                <div class="guru-card">
+                    <img src="{{ asset($fotoGuru) }}" alt="{{ $namaGuru }}">
+                    <h3>{{ $namaGuru }}</h3>
+                    <h3>{{ $nipFormatted }}</h3>
+                    @if (!empty($namaMapel))
+                        <p>
+                            <span class="tebal">{{ $namaMapel }}</span>
+                        </p>
+                    @endif
+                    
 
-            <!-- GURU 7 -->
-            <div class="guru-card">
-                <img src="{{ asset('images/gurucewek.png') }}" alt="B. Lisye D.I, S.Kom">
-                <h3>B. Lisye D.I, S.Kom</h3>
-                <p><span class="tebal">Mapel Pilihan</span><br>(Android)</p>
-            </div>
-
-            <!-- GURU 8 -->
-            <div class="guru-card">
-                <img src="{{ asset('images/gurucewek.png') }}" alt="B. Suminar, S.Kom., M.Kom">
-                <h3>B. Suminar, S.Kom., M.Kom</h3>
-                <p><span class="tebal">Mapel Pilihan</span><br>(BRD)</p>
-            </div>
+                    {{-- Tombol edit dan hapus hanya muncul setelah login --}}
+                    @auth
+                        <div class="card-actions">
+                            <a href="{{ route('admin.dataguru.edit', $guruId) }}" class="btn-edit">Edit</a>
+                            <form action="{{ route('admin.dataguru.destroy', $guruId) }}" method="POST" onsubmit="return confirm('Yakin ingin menghapus data guru ini?');">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="btn-hapus">Hapus</button>
+                            </form>
+                        </div>
+                    @endauth
+                </div>
+            @empty
+                <div class="empty-state">
+                    Data guru tidak ditemukan
+                    @if (!empty($search ?? request('q')))
+                        untuk kata kunci "<strong>{{ $search ?? request('q') }}</strong>"
+                    @endif
+                    .
+                </div>
+            @endforelse
 
         </section>
 
