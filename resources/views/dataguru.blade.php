@@ -369,7 +369,7 @@
 
             @forelse ($gurus ?? [] as $guru)
                 @php
-                    $guruId = is_array($guru) ? ($guru['id_guru'] ?? $loop->index) : ($guru->id_guru ?? $guru->id);
+                    $guruId = trim((string) (is_array($guru) ? ($guru['id_guru'] ?? '') : ($guru->id_guru ?? '')));
 
                     // Pakai 'nama_guru' sesuai kolom di tbl_guru (fallback ke 'nama' jika ada)
                     $namaGuru = is_array($guru)
@@ -399,18 +399,19 @@
                             <span class="tebal">{{ $namaMapel }}</span>
                         </p>
                     @endif
-                    
 
                     {{-- Tombol edit dan hapus hanya muncul setelah login --}}
                     @auth
-                        <div class="card-actions">
-                            <a href="{{ route('admin.dataguru.edit', $guruId) }}" class="btn-edit">Edit</a>
-                            <form action="{{ route('admin.dataguru.destroy', $guruId) }}" method="POST" onsubmit="return confirm('Yakin ingin menghapus data guru ini?');">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="btn-hapus">Hapus</button>
-                            </form>
-                        </div>
+                        @if ($guruId !== '')
+                            <div class="card-actions">
+                                <a href="{{ route('admin.dataguru.edit', $guruId) }}" class="btn-edit">Edit</a>
+                                <form action="{{ route('admin.dataguru.destroy', $guruId) }}" method="POST" onsubmit="return confirm('Yakin ingin menghapus data guru ini?');">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="btn-hapus">Hapus</button>
+                                </form>
+                            </div>
+                        @endif
                     @endauth
                 </div>
             @empty

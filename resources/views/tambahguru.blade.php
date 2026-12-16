@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tambah Data Guru - PPLG</title>
+    <title>PPLG</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -66,6 +66,17 @@
             border-color: #39AAA0;
         }
 
+        .preview-foto {
+            width: 82px;
+            height: 82px;
+            object-fit: cover;
+            object-position: top;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            display: block;
+            border: 1px solid #e2e8f0;
+        }
+
         .alert-error {
             background-color: #fee2e2;
             color: #991b1b;
@@ -125,44 +136,69 @@
             </div>
         @endif
 
+        @php
+            $fotoTerpilih = old('foto', 'images/gurucowok.jpg');
+            $selectedMapelId = old('id_mapel', '');
+        @endphp
+
         <form action="{{ route('admin.dataguru.store') }}" method="POST">
             @csrf
 
             <div class="form-group">
-                <label for="nama">Nama Guru</label>
-                <input type="text" id="nama" name="nama" value="{{ old('nama') }}" required>
+                <label for="foto">Foto / Gender</label>
+                <img id="previewFoto" src="{{ asset($fotoTerpilih) }}" alt="Preview Foto Guru" class="preview-foto">
+                <select id="foto" name="foto">
+                    <option value="images/gurucowok.jpg" {{ $fotoTerpilih === 'images/gurucowok.jpg' ? 'selected' : '' }}>
+                        Laki-laki (Foto Cowok)
+                    </option>
+                    <option value="images/gurucewek.png" {{ $fotoTerpilih === 'images/gurucewek.png' ? 'selected' : '' }}>
+                        Perempuan (Foto Cewek)
+                    </option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="nama_guru">Nama Guru</label>
+                <input type="text" id="nama_guru" name="nama_guru" value="{{ old('nama_guru', old('nama', '')) }}" required>
             </div>
 
             <div class="form-group">
                 <label for="nip">NIP</label>
-                <input type="text" id="nip" name="nip" value="{{ old('nip') }}" required>
+                <input type="text" id="nip" name="nip" value="{{ old('nip', '') }}" required>
             </div>
 
             <div class="form-group">
-                <label for="jabatan">Jabatan</label>
-                <input type="text" id="jabatan" name="jabatan" value="{{ old('jabatan') }}" required>
-            </div>
-
-            <div class="form-group">
-                <label for="mapel">Mapel (Opsional)</label>
-                <input type="text" id="mapel" name="mapel" value="{{ old('mapel') }}">
-            </div>
-
-            <div class="form-group">
-                <label for="gender">Foto / Gender</label>
-                <select id="gender" name="gender" required>
-                    <option value="">-- Pilih --</option>
-                    <option value="cowok" {{ old('gender') === 'cowok' ? 'selected' : '' }}>Laki-laki (gurucowok.jpg)</option>
-                    <option value="cewek" {{ old('gender') === 'cewek' ? 'selected' : '' }}>Perempuan (gurucewek.png)</option>
+                <label for="id_mapel">Mapel (Opsional)</label>
+                <select id="id_mapel" name="id_mapel">
+                    <option value="">-- Pilih Mapel --</option>
+                    @foreach ($mapels ?? [] as $mapel)
+                        @php
+                            $mId = is_array($mapel) ? ($mapel['id_mapel'] ?? '') : ($mapel->id_mapel ?? '');
+                            $mNama = is_array($mapel) ? ($mapel['nama_mapel'] ?? '') : ($mapel->nama_mapel ?? '');
+                        @endphp
+                        <option value="{{ $mId }}" {{ (string) $selectedMapelId === (string) $mId ? 'selected' : '' }}>
+                            {{ $mNama }}
+                        </option>
+                    @endforeach
                 </select>
             </div>
 
             <div class="btn-group">
                 <button type="submit" class="btn-simpan">Simpan Guru</button>
-                <a href="{{ route('dataguru.index') }}" class="btn-batal">Batal</a>
+                <a href="{{ route('admin.dataguru.index') }}" class="btn-batal">Batal</a>
             </div>
         </form>
     </div>
+
+    <script>
+        const selectFoto = document.getElementById('foto');
+        const previewFoto = document.getElementById('previewFoto');
+        const baseUrl = "{{ asset('') }}";
+
+        selectFoto.addEventListener('change', function () {
+            previewFoto.src = baseUrl + this.value.replace(/^\/+/, '');
+        });
+    </script>
 
 </body>
 </html>

@@ -8,15 +8,12 @@ use Illuminate\Support\Facades\Hash;
 
 class UserSeeder extends Seeder
 {
-    public function run(): void
+   public function run(): void
     {
-        User::updateOrCreate(
-            ['email' => 'admin@example.com'],
-            [
-                'name' => 'Administrator',
-                'password' => Hash::make('password123'),
-                'role' => 'admin',
-            ]
-        );
+        User::updateOrCreate(['email' => 'admin@pplg.test'], [
+            'name'     => 'Admin PPLG',
+            'password' => Hash::make('admin123'),
+            'role'     => 'admin',
+        ]);
     }
 }

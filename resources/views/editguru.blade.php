@@ -3,16 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>PPLG</title>
 
-    <!-- Font Poppins -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
-        /* RESET */
         * {
             margin: 0;
             padding: 0;
@@ -22,408 +19,214 @@
         body {
             font-family: 'Poppins', sans-serif;
             background-color: #B8E9E5;
-            color: #222;
+            color: #222222;
+            padding: 32px 16px;
         }
 
-        /* NAVBAR */
-        header {
-            background-color: white;
-            padding: 12px 30px;
-        }
-
-        .navbar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        /* LOGO */
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .logo img {
-            width: 35px;
-            height: 40px;
-            object-fit: contain;
-        }
-
-        .logo h3 {
-            font-size: 18px;
-            color: #000000;
-        }
-
-        .logo p {
-            font-size: 9px;
-            font-weight: bold;
-        }
-
-        /* NAVIGASI */
-        .nav-menu {
-            display: flex;
-            list-style: none;
-            align-items: center;
-            gap: 25px;
-        }
-
-        .nav-menu a {
-            text-decoration: none;
-            color: #222;
-            font-size: 14px;
-        }
-
-        .nav-menu a.active {
-            background-color: #39AAA0;
-            color: white;
-            padding: 9px 20px;
-            border-radius: 20px;
-        }
-
-        .btn-nav-login {
-            background-color: #39AAA0;
-            color: #ffffff !important;
-            padding: 7px 16px;
-            border-radius: 20px;
-            font-weight: 500;
-        }
-
-        .btn-nav-logout {
-            background-color: #9c3030;
-            color: #ffffff;
-            border: none;
-            padding: 7px 16px;
-            border-radius: 20px;
-            font-family: 'Poppins', sans-serif;
-            font-size: 13px;
-            font-weight: 500;
-            cursor: pointer;
-        }
-
-        /* AREA UTAMA */
-        .container {
+        .card-form {
             width: 100%;
-            max-width: 950px;
-            margin: 30px auto;
-            padding: 0 10px;
-        }
-
-        .toolbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            margin-bottom: 16px;
-            gap: 12px;
-        }
-
-        .search-form {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            flex: 1;
-            max-width: 420px;
-        }
-
-        .search-input {
-            width: 100%;
-            padding: 8px 14px;
-            border: 1px solid #86d1ca;
-            border-radius: 20px;
+            max-width: 520px;
+            margin: 0 auto;
             background-color: #ffffff;
-            font-family: 'Poppins', sans-serif;
-            font-size: 13px;
-            color: #222;
+            border-radius: 14px;
+            padding: 24px;
         }
 
-        .search-input:focus {
+        h2 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        input[type="text"],
+        select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            background-color: #ffffff;
+        }
+
+        input[type="text"]:focus,
+        select:focus {
             outline: none;
             border-color: #39AAA0;
         }
 
-        .btn-cari {
-            background-color: #309285;
-            color: #ffffff;
-            border: none;
-            border-radius: 20px;
-            padding: 8px 16px;
-            font-family: 'Poppins', sans-serif;
-            font-size: 13px;
-            font-weight: 500;
-            cursor: pointer;
-        }
-
-        .btn-reset {
-            background-color: #ffffff;
-            color: #222222;
-            text-decoration: none;
-            border: 1px solid #cbd5e1;
-            border-radius: 20px;
-            padding: 8px 14px;
-            font-size: 12px;
-            font-weight: 500;
-        }
-
-        .btn-tambah {
-            display: inline-block;
-            background-color: #39AAA0;
-            color: #ffffff;
-            text-decoration: none;
-            font-size: 13px;
-            font-weight: 600;
-            padding: 9px 18px;
-            border-radius: 20px;
-        }
-
-        .btn-tambah:hover {
-            opacity: 0.92;
-        }
-
-        .alert-success {
-            background-color: #e6fffb;
-            border: 1px solid #39AAA0;
-            color: #134e4a;
-            padding: 10px 14px;
-            border-radius: 10px;
-            margin-bottom: 16px;
-            font-size: 13px;
-        }
-
-        .empty-state {
-            grid-column: 1 / -1;
-            background-color: #ffffff;
-            border-radius: 12px;
-            padding: 24px 16px;
-            text-align: center;
-            font-size: 13px;
-            color: #444;
-        }
-
-        /* GRID DATA GURU */
-        .guru-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 12px;
-        }
-
-        /* CARD GURU */
-        .guru-card {
-            background-color: white;
-            width: 100%;
-            min-height: 185px;
-            border-radius: 12px;
-            padding: 12px 8px;
-
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: flex-start;
-
-            text-align: center;
-        }
-
-        /* FOTO GURU */
-        .guru-card img {
+        .preview-foto {
             width: 82px;
             height: 82px;
             object-fit: cover;
             object-position: top;
-            border-radius: 0;
+            border-radius: 8px;
             margin-bottom: 8px;
+            display: block;
+            border: 1px solid #e2e8f0;
         }
 
-        /* NAMA GURU */
-        .guru-card h3 {
+        .alert-error {
+            background-color: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fca5a5;
+            border-radius: 8px;
+            padding: 10px 14px;
+            margin-bottom: 16px;
             font-size: 12px;
-            font-weight: 400;
-            line-height: 1.35;
-            margin-bottom: 6px;
         }
 
-        /* KETERANGAN GURU */
-        .guru-card p {
-            font-size: 11px;
-            font-weight: 400;
-            line-height: 1.35;
+        .alert-error ul {
+            padding-left: 18px;
         }
 
-        /* TEKS TEBAL */
-        .tebal {
-            font-weight: 700;
-        }
-
-        .card-actions {
+        .btn-group {
             display: flex;
             align-items: center;
-            justify-content: center;
-            gap: 6px;
-            margin-top: 8px;
+            gap: 10px;
+            margin-top: 20px;
         }
 
-        .btn-edit {
-            background-color: #309285;
-            color: #ffffff;
-            text-decoration: none;
-            font-family: 'Poppins', sans-serif;
-            font-size: 11px;
-            font-weight: 500;
-            padding: 5px 12px;
-            border-radius: 14px;
-        }
-
-        .btn-edit:hover {
-            opacity: 0.92;
-        }
-
-        .btn-hapus {
-            background-color: #9c3030;
+        .btn-simpan {
+            background-color: #39AAA0;
             color: #ffffff;
             border: none;
+            border-radius: 20px;
+            padding: 10px 20px;
             font-family: 'Poppins', sans-serif;
-            font-size: 11px;
-            font-weight: 500;
-            padding: 5px 12px;
-            border-radius: 14px;
+            font-size: 13px;
+            font-weight: 600;
             cursor: pointer;
+        }
+
+        .btn-batal {
+            background-color: #e2e8f0;
+            color: #1e293b;
+            text-decoration: none;
+            border-radius: 20px;
+            padding: 10px 18px;
+            font-size: 13px;
+            font-weight: 500;
         }
     </style>
 </head>
-
 <body>
 
-    <!-- NAVBAR -->
-    <header>
-        <nav class="navbar">
+    <div class="card-form">
+        <h2>Edit Data Guru</h2>
 
-            <div class="logo">
-                <img src="{{ asset('images/logopplg.png') }}" alt="Logo PPLG">
-
-                <div class="logo-text">
-                    <h3>PPLG</h3>
-                    <p>SMKN 4 TASIKMALAYA</p>
-                </div>
-            </div>
-
-            <ul class="nav-menu">
-                <li>
-                    <a href="{{ route('admin.dashboard') }}">Dashboard</a>
-                </li>
-
-                <li>
-                    <a href="{{ route('admin.dataguru.index') }}" class="active">Data Guru</a>
-                </li>
-
-                <li>
-                    <a href="{{ route('admin.about') }}">About</a>
-                </li>
-
-                @auth
-                    <li>
-                        <form action="{{ route('logout') }}" method="POST" style="display:inline;">
-                            @csrf
-                            <button type="submit" class="btn-nav-logout">Logout</button>
-                        </form>
-                    </li>
-                @else
-                    <li>
-                        <a href="{{ route('login') }}" class="btn-nav-login">Login</a>
-                    </li>
-                @endauth
-            </ul>
-
-        </nav>
-    </header>
-
-    <!-- KONTEN DATA GURU -->
-    <main class="container">
-
-        @if (session('success'))
-            <div class="alert-success">
-                {{ session('success') }}
+        @if ($errors->any())
+            <div class="alert-error">
+                <ul>
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
             </div>
         @endif
 
-        <div class="toolbar">
-            <form action="{{ route('admin.dataguru.index') }}" method="GET" class="search-form">
-                <input
-                    type="text"
-                    name="q"
-                    value="{{ $search ?? request('q', '') }}"
-                    placeholder="Cari"
-                    class="search-input"
-                >
-                <button type="submit" class="btn-cari">Cari</button>
-                @if (!empty($search ?? request('q')))
-                    <a href="{{ route('admin.dataguru.index') }}" class="btn-reset">Reset</a>
-                @endif
-            </form>
+        @php
+            $guruId = trim((string) (is_array($guru) ? ($guru['id_guru'] ?? '') : ($guru->id_guru ?? '')));
 
-            {{-- Tombol tambah hanya muncul setelah login --}}
-            @auth
-                <a href="{{ route('admin.dataguru.create') }}" class="btn-tambah">+ Tambah Guru</a>
-            @endauth
-        </div>
+            $namaGuru = is_array($guru)
+                ? ($guru['nama_guru'] ?? $guru['nama'] ?? '')
+                : ($guru->nama_guru ?? $guru->nama ?? '');
 
-        <section class="guru-grid">
+            $nipGuru = is_array($guru) ? ($guru['nip'] ?? '') : ($guru->nip ?? '');
 
-            @forelse ($gurus ?? [] as $guru)
-                @php
-                    $guruId = is_array($guru) ? ($guru['id_guru'] ?? $loop->index) : ($guru->id_guru ?? $guru->id);
+            $selectedMapelId = old(
+                'id_mapel',
+                is_array($guru) ? ($guru['id_mapel'] ?? '') : ($guru->id_mapel ?? '')
+            );
 
-                    $namaGuru = is_array($guru)
-                        ? ($guru['nama_guru'] ?? $guru['nama'] ?? '-')
-                        : ($guru->nama_guru ?? $guru->nama ?? '-');
+            $fotoGuru = is_array($guru)
+                ? ($guru['foto'] ?? 'images/gurucowok.jpg')
+                : ($guru->foto ?? 'images/gurucowok.jpg');
+            $fotoTerpilih = old('foto', $fotoGuru ?: 'images/gurucowok.jpg');
+            $nilaiNama = old('nama_guru', old('nama', $namaGuru));
+        @endphp
 
-                    $nipRaw = trim((string) (is_array($guru) ? ($guru['nip'] ?? '') : ($guru->nip ?? '')));
-                    $nipFormatted = $nipRaw === ''
-                        ? '-'
-                        : (preg_match('/^nip\.?\s*/i', $nipRaw)
-                            ? preg_replace('/^nip\.?\s*/i', 'NIP. ', $nipRaw)
-                            : 'NIP. ' . $nipRaw);
+        <form action="{{ route('admin.dataguru.update', $guruId) }}" method="POST">
+            @csrf
+            @method('PUT')
 
-                    $namaMapel = is_array($guru)
-                        ? (is_array($guru['mapel'] ?? null) ? ($guru['mapel']['nama_mapel'] ?? '') : ($guru['mapel'] ?? ''))
-                        : ($guru->mapel?->nama_mapel ?? '');
+            <input type="hidden" id="nama_hidden" name="nama" value="{{ $nilaiNama }}">
 
-                    $fotoGuru = is_array($guru) ? ($guru['foto'] ?? 'images/gurucowok.jpg') : ($guru->foto ?? 'images/gurucowok.jpg');
-                @endphp
-
-                <div class="guru-card">
-    <img src="{{ asset($fotoGuru) }}" alt="{{ $namaGuru }}">
-    <h3>{{ $namaGuru }}</h3>
-    <h3>{{ $nipFormatted }}</h3>
-    @if (!empty($namaMapel))
-        <p>
-            <span class="tebal">{{ $namaMapel }}</span>
-        </p>
-    @endif
-
-                    {{-- Tombol edit dan hapus hanya muncul setelah login --}}
-                    @auth
-                        <div class="card-actions">
-                            <a href="{{ route('admin.dataguru.edit', $guruId) }}" class="btn-edit">Edit</a>
-                            <form action="{{ route('admin.dataguru.destroy', $guruId) }}" method="POST" onsubmit="return confirm('Yakin ingin menghapus data guru ini?');">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="btn-hapus">Hapus</button>
-                            </form>
-                        </div>
-                    @endauth
-                </div>
-            @empty
-                <div class="empty-state">
-                    Data guru tidak ditemukan
-                    @if (!empty($search ?? request('q')))
-                        untuk kata kunci "<strong>{{ $search ?? request('q') }}</strong>"
+            <div class="form-group">
+                <label for="foto">Foto / Gender</label>
+                <img id="previewFoto" src="{{ asset($fotoTerpilih) }}" alt="Preview Foto Guru" class="preview-foto">
+                <select id="foto" name="foto">
+                    @if (!in_array($fotoTerpilih, ['images/gurucowok.jpg', 'images/gurucewek.png']))
+                        <option value="{{ $fotoTerpilih }}" selected>Foto Saat Ini ({{ $fotoTerpilih }})</option>
                     @endif
-                    .
-                </div>
-            @endforelse
+                    <option value="images/gurucowok.jpg" {{ $fotoTerpilih === 'images/gurucowok.jpg' ? 'selected' : '' }}>
+                        Laki-laki (Foto Cowok)
+                    </option>
+                    <option value="images/gurucewek.png" {{ $fotoTerpilih === 'images/gurucewek.png' ? 'selected' : '' }}>
+                        Perempuan (Foto Cewek)
+                    </option>
+                </select>
+            </div>
 
-        </section>
+            <div class="form-group">
+                <label for="nama_guru">Nama Guru</label>
+                <input type="text" id="nama_guru" name="nama_guru" value="{{ $nilaiNama }}" required>
+            </div>
 
-    </main>
+            <div class="form-group">
+                <label for="nip">NIP</label>
+                <input type="text" id="nip" name="nip" value="{{ old('nip', $nipGuru) }}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="id_mapel">Mapel (Opsional)</label>
+                <select id="id_mapel" name="id_mapel">
+                    <option value="">-- Pilih Mapel --</option>
+                    @foreach ($mapels ?? [] as $mapel)
+                        @php
+                            $mId = is_array($mapel) ? ($mapel['id_mapel'] ?? '') : ($mapel->id_mapel ?? '');
+                            $mNama = is_array($mapel) ? ($mapel['nama_mapel'] ?? '') : ($mapel->nama_mapel ?? '');
+                        @endphp
+                        <option value="{{ $mId }}" {{ (string) $selectedMapelId === (string) $mId ? 'selected' : '' }}>
+                            {{ $mNama }}
+                        </option>
+                    @endforeach
+                </select>
+            </div>
+
+            <div class="btn-group">
+                <button type="submit" class="btn-simpan">Simpan Perubahan</button>
+                <a href="{{ route('admin.dataguru.index') }}" class="btn-batal">Batal</a>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        const selectFoto = document.getElementById('foto');
+        const previewFoto = document.getElementById('previewFoto');
+        const inputNamaGuru = document.getElementById('nama_guru');
+        const inputNamaHidden = document.getElementById('nama_hidden');
+        const baseUrl = "{{ asset('') }}";
+
+        selectFoto.addEventListener('change', function () {
+            previewFoto.src = baseUrl + this.value.replace(/^\/+/, '');
+        });
+
+        inputNamaGuru.addEventListener('input', function () {
+            inputNamaHidden.value = this.value;
+        });
+    </script>
 
 </body>
 </html>

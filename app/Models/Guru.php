@@ -13,11 +13,16 @@ class Guru extends Model
     // Primary key custom karena bukan 'id'
     protected $primaryKey = 'id_guru';
 
+    // Primary key VARCHAR non-auto-increment
+    public $incrementing = false;
+    protected $keyType = 'string';
+
     // Nonaktifkan timestamps karena tabel tbl_guru tidak punya kolom created_at / updated_at
     public $timestamps = false;
 
     // Kolom yang diizinkan untuk mass assignment
     protected $fillable = [
+        'id_guru',
         'nama_guru',
         'nip',
         'id_user',
