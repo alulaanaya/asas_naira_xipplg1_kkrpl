@@ -10,10 +10,8 @@ class Guru extends Model
     // Nama tabel di database
     protected $table = 'tbl_guru';
 
-    // Primary key custom karena bukan 'id'
+    // Primary key custom VARCHAR non-auto-increment
     protected $primaryKey = 'id_guru';
-
-    // Primary key VARCHAR non-auto-increment
     public $incrementing = false;
     protected $keyType = 'string';
 
@@ -30,13 +28,13 @@ class Guru extends Model
         'foto',
     ];
 
-    // Relasi ke model User (tabel 'users' memakai primary key 'id', foreign key di tbl_guru adalah 'id_user')
+    // Relasi N:1 ke model User (foreign key di tbl_guru: id_user -> user.id_user)
     public function user(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'id_user', 'id');
+        return $this->belongsTo(User::class, 'id_user', 'id_user');
     }
 
-    // Relasi ke model Mapel (tabel 'tbl_mapel' memakai primary key 'id_mapel')
+    // Relasi N:1 ke model Mapel (foreign key di tbl_guru: id_mapel -> tbl_mapel.id_mapel)
     public function mapel(): BelongsTo
     {
         return $this->belongsTo(Mapel::class, 'id_mapel', 'id_mapel');
